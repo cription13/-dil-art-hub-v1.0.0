@@ -1,5 +1,8 @@
 # SEO setup: Dileep Dil Art Academy
 
+## 0. Media files
+Images, audio and video load from the GitHub repo (cription13/-dil-art-hub-v1.0.0, folder assets). Keep that repo public and keep the file names unchanged.
+
 ## 1. Domain
 The files are set for https://dileepdilarthub.com (no www). If you use www, redirect one version to the other and tell me, so I can change the links.
 
