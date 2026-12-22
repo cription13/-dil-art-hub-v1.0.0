@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html lang="ml">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>ചിത്രരചന ക്ലാസ് കേരളം | ദിലീപ് ദിൽ ആർട്ട് അക്കാദമി</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=Noto+Sans+Malayalam:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#222326;--soft:#5d5f65;--line:#e6e4e1;--pink:#c20f78;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif}
+.w{max-width:1140px;margin-left:auto;margin-right:auto;padding-left:22px;padding-right:22px}
+a{color:inherit}
+header{display:flex;justify-content:space-between;gap:12px;padding-top:20px;padding-bottom:20px;font-weight:700}
+header a{text-decoration:none}
+h1{font-size:clamp(2.6rem,6.5vw,5rem);line-height:1.02;letter-spacing:-.035em;font-weight:500}
+h2{font-size:clamp(1.8rem,3.5vw,2.7rem);line-height:1.1;letter-spacing:-.025em;font-weight:500}
+h3{font-size:1.15rem}
+p{color:var(--soft);max-width:46ch}
+.split{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center}
+.btn{display:inline-block;background:var(--pink);color:var(--on);border:0;border-radius:8px;padding:13px 22px;font:700 1rem Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;margin-top:26px}
+canvas{display:block;width:100%;aspect-ratio:1;background:#fbfbf9;border-radius:6px;box-shadow:0 18px 44px #0002}
+.steps{display:flex;margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}
+.steps button{flex:1;border:0;background:none;color:var(--soft);font:500 .92rem Figtree,system-ui,sans-serif;padding:9px 2px;border-radius:7px;cursor:pointer}
+.steps button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#note{margin-top:10px;min-height:3.2em;font-size:.95rem}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+section{padding-top:96px}
+dl{border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:2fr 3fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:700}dd{color:var(--soft)}
+.band{background:#222326;color:#f4f4f2;margin-top:96px;padding:72px 0}
+.band p{color:#c4c5ca}.band h2{color:#f2c84b}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+label{display:block;font-weight:700;margin-bottom:14px}
+select{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+output{display:block;border-left:3px solid var(--pink);padding-left:18px;font-size:1.2rem}
+footer{margin-top:96px;padding-top:24px;padding-bottom:32px;border-top:1px solid var(--line);color:var(--soft)}
+@media(max-width:780px){.split,.two{grid-template-columns:1fr;gap:34px}dl div{grid-template-columns:1fr;gap:2px}section{padding-top:68px}}
+body{background:#fff}#paper{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body{background:transparent}html{background:#fff}
+.brand{display:flex;align-items:center;gap:10px}.brand i{width:14px;height:14px;border-radius:50%;background:#f2c84b;box-shadow:8px 0 0 -1px var(--pink);margin-right:8px}
+h1 em{font-style:normal;color:var(--pink);background:linear-gradient(transparent 72%,#f2c84b99 72% 90%,transparent 90%)}
+canvas#c{box-shadow:0 0 0 1px var(--line),0 24px 60px #0000000f}
+.btn{border-radius:99px}
+.band{background:none;color:var(--ink);border-block:1px solid var(--line)}.band p{color:var(--soft)}.band h2{color:var(--pink)}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:32px}
+.quotes figure{padding:28px 0;border-top:1px solid var(--line)}
+blockquote{font:500 1.2rem/1.7 "Noto Sans Malayalam",sans-serif;margin-bottom:10px}
+figcaption{font-size:.85rem;color:var(--pink);margin-top:8px}
+.vids{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#f4f3f1;border-radius:14px}
+.work{margin-top:48px;align-items:end}.work img{display:block;width:100%;border-radius:14px}
+@media(max-width:780px){.quotes{grid-template-columns:1fr}.vids{grid-template-columns:1fr 1fr}.work{grid-template-columns:1fr}}
+.brand img{width:52px;height:auto}header{align-items:center}
+.founder{grid-template-columns:5fr 6fr;align-items:center}.founder>img{width:100%;border-radius:18px;display:block}
+.alt{background:none;color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+.foot{display:flex;gap:22px;align-items:center}.foot img{width:120px}
+@media(max-width:780px){.founder{grid-template-columns:1fr}}
+body{font-family:Figtree,"Noto Sans Malayalam",system-ui,sans-serif}
+nav{display:flex;gap:16px;align-items:center}#lang{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:6px 14px;font:700 .9rem Figtree,"Noto Sans Malayalam",sans-serif;cursor:pointer}
+.aud{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.aud audio{width:100%}
+html[lang=ml] h1{font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.35;letter-spacing:0}html[lang=ml] h2{font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.4;letter-spacing:0}
+html[lang=ml] .quotes p{display:none}html[lang=ml] .steps button{font-size:.8rem}
+@media(max-width:780px){.aud{grid-template-columns:1fr}.brand{font-size:.85rem}header{flex-wrap:wrap}}
+#lang{display:flex;position:relative;padding:3px;border:1px solid var(--line);border-radius:99px;background:#f4f3f1;text-decoration:none}
+#lang span{position:relative;width:42px;text-align:center;font:700 .85rem/30px Figtree,sans-serif;color:var(--soft)}
+#lang::before{content:"";position:absolute;top:3px;left:3px;width:42px;height:30px;border-radius:99px;background:var(--pink);transition:transform .2s}
+html[lang=en] #lang::before{transform:translateX(42px)}
+html[lang=ml] #lang span:first-child,html[lang=en] #lang span:last-child{color:#fff}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-bottom:26px}.media figure:nth-child(even){transform:translateY(26px)}
+.media canvas{width:100%;aspect-ratio:1;display:block;background:#fff;border:1px solid var(--line);border-radius:16px}.media figcaption{color:var(--ink);font-size:.95rem}
+#lang{text-decoration:none}@media(max-width:480px){header{flex-wrap:nowrap}.brand{font-size:.72rem;line-height:1.3;gap:6px}.brand img{width:40px;margin:0}nav{gap:10px;font-size:.8rem}#lang span,#lang::before{width:34px}html[lang=en] #lang::before{transform:translateX(34px)}}
+.faq h3{font-size:1.05rem;margin-top:22px}.faq p{margin-top:4px}img{height:auto}#lang{display:flex}</style>
+<meta content="വാട്ടർകളർ, ഓയിൽ പാസ്റ്റൽ, കളർ പെൻസിൽ, പെൻസിൽ ഡ്രോയിംഗ് ക്ലാസുകൾ. കുട്ടികൾക്കും മുതിർന്നവർക്കും കേരളത്തിൽ ഓൺലൈനായും ഓഫ്‌ലൈനായും." name="description"/><link href="https://dileepdilarthub.com/" rel="canonical"/><link href="https://dileepdilarthub.com/" hreflang="ml" rel="alternate"/><link href="https://dileepdilarthub.com/en/" hreflang="en" rel="alternate"/><link href="https://dileepdilarthub.com/" hreflang="x-default" rel="alternate"/><meta content="website" property="og:type"/><meta content="ചിത്രരചന ക്ലാസ് കേരളം | ദിലീപ് ദിൽ ആർട്ട് അക്കാദമി" property="og:title"/><meta content="വാട്ടർകളർ, ഓയിൽ പാസ്റ്റൽ, കളർ പെൻസിൽ, പെൻസിൽ ഡ്രോയിംഗ് ക്ലാസുകൾ. കുട്ടികൾക്കും മുതിർന്നവർക്കും കേരളത്തിൽ ഓൺലൈനായും ഓഫ്‌ലൈനായും." property="og:description"/><meta content="https://dileepdilarthub.com/" property="og:url"/><meta content="https://dileepdilarthub.com/assets/social-card.jpg" property="og:image"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "Dileep Dil Art Academy", "alternateName": "ദിലീപ് ദിൽ ആർട്ട് അക്കാദമി", "url": "https://dileepdilarthub.com/", "logo": "https://dileepdilarthub.com/assets/image-1.png", "description": "വാട്ടർകളർ, ഓയിൽ പാസ്റ്റൽ, കളർ പെൻസിൽ, പെൻസിൽ ഡ്രോയിംഗ് ക്ലാസുകൾ. കുട്ടികൾക്കും മുതിർന്നവർക്കും കേരളത്തിൽ ഓൺലൈനായും ഓഫ്‌ലൈനായും.", "telephone": "+919446530904", "address": {"@type": "PostalAddress", "addressRegion": "Kerala", "addressCountry": "IN"}, "founder": {"@type": "Person", "name": "Dileep Kumar T", "jobTitle": "Artist and drawing coach"}, "knowsAbout": ["Pencil drawing", "Oil pastel", "Colour pencil", "Watercolour painting", "Sketching", "Colouring", "Creative drawing"], "@id": "https://dileepdilarthub.com/#org", "image": "https://dileepdilarthub.com/assets/social-card.jpg", "inLanguage": ["ml", "en"], "availableLanguage": ["Malayalam", "English"], "areaServed": [{"@type": "AdministrativeArea", "name": "Kerala"}, "Online"], "contactPoint": {"@type": "ContactPoint", "telephone": "+919446530904", "contactType": "customer service", "availableLanguage": ["Malayalam", "English"]}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Art classes", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Watercolour painting", "provider": {"@id": "https://dileepdilarthub.com/#org"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Oil pastel", "provider": {"@id": "https://dileepdilarthub.com/#org"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Colour pencil", "provider": {"@id": "https://dileepdilarthub.com/#org"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Pencil drawing", "provider": {"@id": "https://dileepdilarthub.com/#org"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Sketching", "provider": {"@id": "https://dileepdilarthub.com/#org"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Creative drawing", "provider": {"@id": "https://dileepdilarthub.com/#org"}}}]}}</script><meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="robots"/><meta content="#ffffff" name="theme-color"/><meta content="Dileep Dil Art Academy" property="og:site_name"/><meta content="ml_IN" property="og:locale"/><meta content="en_IN" property="og:locale:alternate"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="ദിലീപ് ദിൽ ആർട്ട് അക്കാദമി ലോഗോ" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><link href="https://fonts.googleapis.com&amp;display=swap" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="/favicon.ico" rel="icon" sizes="48x48"/><link href="/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/icon-192.png" rel="icon" sizes="192x192" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/site.webmanifest" rel="manifest"/></head>
+<body>
+<canvas aria-hidden="true" id="paper" style="aspect-ratio:auto;background:none;box-shadow:none;border-radius:0"></canvas>
+<header class="w"><span class="brand"><img alt="" height="45" loading="eager" src="assets/image-1.png" width="44"/>Dileep Dil Art Academy</span><nav><a aria-label="Language: Malayalam or English" href="en/index.html" id="lang" title="Malayalam / English"><span>ML</span><span>EN</span></a><a href="#enquire">Enquire</a></nav></header>
+<main>
+<div class="w split">
+<div>
+<h1>വരയ്ക്കാൻ പഠിക്കൂ, <em>നിങ്ങളുടെ സ്വപ്നം.</em></h1>
+<p style="margin-top:22px">Watercolour, Oil pastel, Colour pencil, Pencil drawing എന്നിവ പഠിപ്പിക്കുന്ന ആർട്ട് അക്കാദമി. കുട്ടികൾക്കും തുടക്കക്കാർക്കും വിദ്യാർത്ഥികൾക്കും മുതിർന്നവർക്കും പടിപടിയായി, ഓൺലൈനായും ഓഫ്‌ലൈനായും.</p>
+<a class="btn" href="#enquire">ക്ലാസുകളെക്കുറിച്ച് ചോദിക്കൂ</a>
+</div>
+<div class="media"><figure><canvas aria-label="Apple painted in watercolour" data-m="0" height="400" role="img" width="400"></canvas><figcaption><b>Watercolour</b></figcaption></figure><figure><canvas aria-label="Apple painted in oil pastel" data-m="1" height="400" role="img" width="400"></canvas><figcaption><b>Oil pastel</b></figcaption></figure><figure><canvas aria-label="Apple painted in colour pencil" data-m="2" height="400" role="img" width="400"></canvas><figcaption><b>Colour pencil</b></figcaption></figure><figure><canvas aria-label="Apple painted in pencil drawing" data-m="3" height="400" role="img" width="400"></canvas><figcaption><b>Pencil drawing</b></figcaption></figure></div>
+</div>
+<section class="w split">
+<div><h2>ഓരോ ചുവടായി, ലളിതമായി.</h2><p style="margin-top:16px">ശൂന്യമായ കടലാസ് ആദ്യം വലുതായി തോന്നാം. ഓരോ ചിത്രവും ചെറിയ ചുവടുകളായി ഞങ്ങൾ പഠിപ്പിക്കുന്നു: രൂപം കാണുക, വെളിച്ചം കണ്ടെത്തുക, നിറം നൽകുക.</p></div>
+<dl>
+<div><dt>Pencil drawing</dt><dd>വരകളിലെ നിയന്ത്രണം, രൂപം, വെളിച്ചവും നിഴലും.</dd></div>
+<div><dt>Sketching</dt><dd>സൂക്ഷ്മമായി നിരീക്ഷിച്ച് കണ്ടത് കടലാസിൽ പകർത്തുക.</dd></div>
+<div><dt>Watercolour painting</dt><dd>വെള്ളവും നിറവും കടലാസും ഉപയോഗിച്ചുള്ള രചന.</dd></div>
+<div><dt>Oil pastel</dt><dd>കടും നിറങ്ങൾ, ബ്ലെൻഡിംഗ്, ടെക്സ്ചർ.</dd></div>
+<div><dt>Colour pencil</dt><dd>മൃദുവായ ലെയറുകളും സൂക്ഷ്മ വിശദാംശങ്ങളും.</dd></div>
+<div><dt>Colouring techniques</dt><dd>നിറങ്ങൾ ശ്രദ്ധയോടെ തിരഞ്ഞെടുത്ത് ചേർക്കുക.</dd></div>
+<div><dt>Creative drawing</dt><dd>സ്വന്തം ആശയങ്ങൾ ചിത്രങ്ങളാക്കുക.</dd></div>
+</dl>
+</section>
+<section class="w two">
+<div><h2>കുട്ടികളും തുടക്കക്കാരും</h2><p style="margin-top:14px">മുൻപരിചയം ആവശ്യമില്ല. അടിസ്ഥാന വരകളിലും രൂപങ്ങളിലും തുടങ്ങി, പരിശീലനത്തിലൂടെ ആത്മവിശ്വാസം വളരുന്നു.</p></div>
+<div><h2>വിദ്യാർത്ഥികളും മുതിർന്നവരും</h2><p style="margin-top:14px">പുതുതായി തുടങ്ങാം, അല്ലെങ്കിൽ വീണ്ടും വരയിലേക്ക് മടങ്ങി സ്വന്തം വേഗത്തിൽ അടിസ്ഥാനം ഉറപ്പിക്കാം.</p></div>
+</section>
+<section class="w" id="stories"><h2>വിദ്യാർത്ഥികളുടെ വാക്കുകൾ.</h2>
+<div class="quotes"><figure><blockquote lang="ml">ഈ ചിത്രം വരച്ചു കഴിഞ്ഞപ്പോൾ നല്ല സന്തോഷവും കോൺഫിഡൻസ് തോന്നുന്നുണ്ട്.</blockquote><p>After finishing this picture I feel really happy and confident.</p><figcaption>Student, on WhatsApp</figcaption></figure><figure><blockquote lang="ml">നല്ല ക്ലാസ്സ് ആയിരുന്നു അത് കൊണ്ട് കളർ പെൻസിൽ വർക്ക് എനിക്ക് നല്ല രീതിയിൽ വരയ്ക്കാൻ സാധിച്ചത്.</blockquote><p>It was a good class, so I was able to do the colour pencil work well.</p><figcaption>Student, colour pencil class</figcaption></figure><figure><blockquote lang="ml">നല്ല ക്ലാസ്സ് ആണ്. വ്യക്തമായി സാധാരണക്കാർക്കു മനസ്സിൽ ആവുന്നതരത്തിൽ പറഞ്ഞു തരുന്നതിൽ സന്തോഷം…</blockquote><p>Good classes. I’m glad things are explained clearly, so ordinary people can understand.</p><figcaption>Adult learner</figcaption></figure><figure><blockquote lang="ml">ഒരുപാട് നന്ദി പ്രചോദനത്തിന്.</blockquote><p>Thank you so much for the inspiration.</p><figcaption>Student, on WhatsApp</figcaption></figure></div>
+<div class="vids"><video aria-label="Student video 1" controls="" playsinline="" poster="assets/image-2.webp" preload="none" src="assets/video-3.mp4" title="Student video 1"></video><video aria-label="Student video 2" controls="" playsinline="" poster="assets/image-4.webp" preload="none" src="assets/video-5.mp4" title="Student video 2"></video><video aria-label="Student video 3" controls="" playsinline="" poster="assets/image-6.webp" preload="none" src="assets/video-7.mp4" title="Student video 3"></video><video aria-label="Student video 4" controls="" playsinline="" poster="assets/image-8.webp" preload="none" src="assets/video-9.mp4" title="Student video 4"></video></div>
+<h3 style="margin-top:40px">അവരുടെ ശബ്ദത്തിൽ കേൾക്കൂ.</h3><div class="aud"><audio aria-label="Audio testimonial 1" controls="" preload="none" src="assets/audio-10.mp3" title="Audio testimonial 1"></audio><audio aria-label="Audio testimonial 2" controls="" preload="none" src="assets/audio-11.mp3" title="Audio testimonial 2"></audio><audio aria-label="Audio testimonial 3" controls="" preload="none" src="assets/audio-12.mp3" title="Audio testimonial 3"></audio><audio aria-label="Audio testimonial 4" controls="" preload="none" src="assets/audio-13.mp3" title="Audio testimonial 4"></audio></div><div class="two work"><figure><img alt="ആപ്പിളും പിയറും കളർ പെൻസിലിൽ വരച്ച വിദ്യാർത്ഥിയുടെ ചിത്രം" decoding="async" height="162" loading="lazy" src="assets/image-14.webp" width="242"/><figcaption>Student work, colour pencil</figcaption></figure><figure><img alt="ട്രോഫികളും സർട്ടിഫിക്കറ്റുകളുമായി ഒരു വിദ്യാർത്ഥി" decoding="async" height="771" loading="lazy" src="assets/image-15.webp" width="600"/><figcaption>രണ്ട് ചിത്രരചനാ മത്സരങ്ങളിൽ ഒന്നാം സ്ഥാനം</figcaption></figure></div></section>
+<div class="band"><div class="w two founder">
+<img alt="ദിലീപ് കുമാർ ടി ക്ലാസ് എടുക്കുന്നു" decoding="async" height="1067" loading="lazy" src="assets/image-16.webp" width="800"/>
+<div><h2>കലാപഠനം എല്ലാവർക്കും.</h2><p style="margin-top:20px">കലാപഠനം എല്ലാവർക്കും പ്രാപ്യമാക്കുക, സർഗ്ഗാത്മകത വളർത്തുക, ആത്മവിശ്വാസം പകരുക, ഓരോരുത്തരുടെയും കഴിവുകൾ കണ്ടെത്താൻ പ്രചോദനമാകുക എന്നതാണ് ഞങ്ങളുടെ ലക്ഷ്യം.</p>
+<h3 style="margin-top:28px">Dileep Kumar T</h3><p>Founder, artist and drawing coach</p></div>
+</div></div>
+<section class="w faq"><h2>പതിവ് ചോദ്യങ്ങൾ</h2><h3>ഏതൊക്കെ വിഷയങ്ങളാണ് പഠിപ്പിക്കുന്നത്?</h3><p>വാട്ടർകളർ, ഓയിൽ പാസ്റ്റൽ, കളർ പെൻസിൽ, പെൻസിൽ ഡ്രോയിംഗ്, സ്കെച്ചിംഗ്, ക്രിയേറ്റീവ് ഡ്രോയിംഗ് എന്നിവ.</p><h3>ആർക്കൊക്കെ ചേരാം?</h3><p>കുട്ടികൾ, തുടക്കക്കാർ, വിദ്യാർത്ഥികൾ, മുതിർന്നവർ എന്നിങ്ങനെ എല്ലാവർക്കും.</p><h3>ക്ലാസുകൾ ഓൺലൈനാണോ ഓഫ്‌ലൈനാണോ?</h3><p>രണ്ടുമുണ്ട്. ഓൺലൈനായും ഓഫ്‌ലൈനായും പഠിക്കാം.</p><h3>എങ്ങനെ അന്വേഷിക്കാം?</h3><p>താഴെയുള്ള ഫോം വഴി വാട്സ്ആപ്പിൽ സന്ദേശം അയക്കൂ, അല്ലെങ്കിൽ +91 9446 530 904 എന്ന നമ്പറിൽ വിളിക്കൂ.</p></section><section class="w split" id="enquire">
+<div>
+<h2>ആർക്കാണ് പഠിക്കേണ്ടത്?</h2>
+<p style="margin:14px 0 24px">മൂന്ന് കാര്യങ്ങൾ തിരഞ്ഞെടുത്ത് സന്ദേശം വാട്സ്ആപ്പിൽ അയക്കൂ.</p>
+<label>Learner<select><option>കുട്ടി</option><option>തുടക്കക്കാരൻ/കാരി</option><option>വിദ്യാർത്ഥി</option><option>മുതിർന്നയാൾ</option></select></label>
+<label>Interest<select><option>pencil drawing</option><option>sketching</option><option>watercolour painting</option><option>colouring techniques</option><option>creative drawing</option></select></label>
+<label>Class type<select><option>online</option><option>offline</option></select></label>
+</div>
+<div><output id="msg"></output><a class="btn" id="wa" rel="noopener" target="_blank">Send on WhatsApp</a> <button class="btn alt" id="copy">Copy note</button><p aria-live="polite" id="done" style="margin-top:10px"></p></div>
+</section>
+</main>
+<footer class="w foot"><img alt="ദിലീപ് ദിൽ ആർട്ട് അക്കാദമി ലോഗോ" height="45" src="assets/image-1.png" width="44"/><div>Dileep Dil Art Academy, Kerala, India<br/><a href="tel:+919446530904">+91 9446 530 904</a></div></footer>
+<script>
+const ml=()=>document.documentElement.lang=='ml';
+document.querySelectorAll('canvas[data-m]').forEach(cv=>{const g=cv.getContext('2d'),m=+cv.dataset.m;let s=11+m;const r=()=>(s=s*16807%2147483647)/2147483647;
+const apple=(j=0)=>{g.beginPath();for(let a=0;a<6.29;a+=.12){const d=118-22*Math.pow(Math.max(0,-Math.sin(a)),8)+(r()-.5)*j;g.lineTo(190+d*1.05*Math.cos(a),215+d*Math.sin(a))}g.closePath()};
+const stroke=(x,y,a,l,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()};
+if(m==0){for(let i=0;i<16;i++){apple(26);g.fillStyle='rgba(245,180,30,.07)';g.fill();g.save();apple(20);g.clip();g.fillStyle='rgba(222,45,70,.07)';g.beginPath();g.arc(235+r()*30,255+r()*30,60+r()*55,0,7);g.fill();g.restore()}
+for(let i=0;i<14;i++){g.fillStyle='rgba(60,140,70,.09)';g.beginPath();g.ellipse(232+r()*8,75+r()*8,42,17,-.45,0,7);g.fill()}}
+else{g.save();apple();g.clip();
+if(m==1){g.fillStyle='#d8362f';g.fill();for(let i=0;i<520;i++){const x=50+r()*280,y=80+r()*260,t=x+y;stroke(x,y,-.9+r()*.3,26,11,t<330?'#ffc233':t<420?'#f3702a':t<520?'#d8362f':'#8e1f4a')}
+for(let i=0;i<2600;i++){g.fillStyle='#fff7';g.fillRect(50+r()*280,80+r()*260,2,2)}}
+else{for(let i=0;i<(m==2?2400:2600);i++){const x=50+r()*280,y=80+r()*260,d=Math.min(1,Math.hypot(x-135,y-165)/230);
+if(r()<d+.1)stroke(x,y,m==2?-1+r()*.2:(d>.6&&i%2?.5:-.8),22,1.3,m==2?['#f4b400','#ee6c1f','#c9264a','#7a1f55'][Math.min(3,d*4+r()*.8|0)]:`rgba(40,42,48,${.2+d*.6})`)}}
+g.restore();if(m==3){g.strokeStyle='#3338';g.lineWidth=1.5;apple(3);g.stroke()}
+g.fillStyle=m==3?'#555':'#3f8a4a';g.beginPath();g.ellipse(234,77,40,16,-.45,0,7);g.fill()}
+stroke(194,122,-1.35,48,7,m==3?'#444':'#6b4226');
+g.save();g.translate(318,338);g.rotate(-.75);
+if(m==1){g.fillStyle='#f3702a';g.fillRect(-52,-16,92,32);g.fillStyle='#e4e2df';g.fillRect(-34,-16,44,32);g.fillStyle='#f3702a';g.beginPath();g.moveTo(-52,-16);g.lineTo(-70,-7);g.lineTo(-70,7);g.lineTo(-52,16);g.fill()}
+else if(m==0){g.fillStyle='#c20f78';g.fillRect(-18,-6,90,12);g.fillStyle='#bbb';g.fillRect(-38,-7,20,14);g.fillStyle='#d8364f';g.beginPath();g.moveTo(-38,-7);g.quadraticCurveTo(-60,-12,-76,0);g.quadraticCurveTo(-58,8,-38,7);g.fill()}
+else{g.fillStyle=['#c20f78','','#c9264a','#f2c84b'][m];g.fillRect(-35,-8,105,16);g.fillStyle=m?'#e8c9a0':'#aaa';g.beginPath();g.moveTo(-35,-8);g.lineTo(-62,0);g.lineTo(-35,8);g.fill();
+g.fillStyle=m==0?'#e0483c':m==2?'#c9264a':'#333';g.beginPath();g.moveTo(-70,0);g.lineTo(-54,-5);g.lineTo(-54,5);g.fill()}
+g.restore()});
+const sel=[...document.querySelectorAll('select')],msg=document.getElementById('msg'),done=document.getElementById('done');
+function note(){const[a,b,c]=sel.map(s=>s.value);msg.textContent=ml()?`നമസ്കാരം, ${c} ${b} ക്ലാസിനെക്കുറിച്ച് അറിയണം. പഠിതാവ്: ${a}.`:`Hello, I’d like to know about ${c} ${b} classes for ${a}.`;done.textContent='';document.getElementById('wa').href='https://wa.me/919446530904?text='+encodeURIComponent(msg.textContent)}
+sel.forEach(s=>s.onchange=note);note();
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg.textContent);done.textContent=ml()?'കോപ്പി ചെയ്തു.':'Copied.'}catch(e){const r=document.createRange();r.selectNodeContents(msg);getSelection().removeAllRanges();getSelection().addRange(r);done.textContent='Note selected. Copy it from your device’s menu.'}};
+
+const pc=document.getElementById('paper'),x=pc.getContext('2d');
+function paper(){const W=pc.width=innerWidth,H=pc.height=innerHeight;let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+for(let i=0;i<W*H/110;i++){x.fillStyle=`rgba(60,55,50,${r()*.13})`;x.fillRect(r()*W,r()*H,1.2,1.2)}
+[[W,0,'200,16,124'],[0,H,'190,140,20']].forEach(([cx,cy,c])=>{for(let k=0;k<26;k++){x.strokeStyle=`rgba(${c},${.26-k*.008})`;x.beginPath();
+for(let a=0;a<=6.3;a+=.04){const d=40+k*13+Math.sin(a*3+k*.17)*18+Math.sin(a*7-k*.11)*7+r()*1.5;x.lineTo(cx+d*Math.cos(a),cy+d*Math.sin(a))}x.stroke()}})}
+paper();addEventListener('resize',paper);
+</script>
+</body>
+</html>
